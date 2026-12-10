@@ -1,0 +1,14 @@
+# Cloudflare Pages / Wrangler — variables para desarrollo local.
+# Copia este archivo a `.dev.vars` y rellena tus valores reales.
+# `.dev.vars` está en .gitignore y NUNCA debe subirse al repositorio.
+
+# Secreto de Resend. Se obtiene en https://resend.com/api-keys
+RESEND_API_KEY=re_xxxxxxxxx
+
+# Remitente verificado en Resend.
+# Para pruebas iniciales puedes usar: Portafolio <onboarding@resend.dev>
+# En producción, verifica tu dominio y usa: Portafolio <contacto@tudominio.com>
+EMAIL_FROM=Portafolio <contacto@tudominio.com>
+
+# Bandeja que recibe los mensajes del formulario.
+EMAIL_TO=tu-correo@ejemplo.com
