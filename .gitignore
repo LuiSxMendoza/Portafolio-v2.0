@@ -27,3 +27,6 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 *.local
+
+# Documentación local privada
+GUIA_PERSONALIZACION_Y_CORREOS.md

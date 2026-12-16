@@ -23,30 +23,32 @@ export function Stack() {
               id="stack-title"
               className="mt-5 text-balance text-4xl font-semibold leading-[0.98] tracking-[-0.03em] sm:text-5xl"
             >
-              Herramientas por capa.
-              <span className="block text-muted">No por moda.</span>
+              Stack por capa técnica.
+              <span className="block text-muted">De la interfaz al hardware.</span>
             </h2>
             <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-muted">
-              El stack no es una lista de logos. Es una decisión de arquitectura: qué resuelve cada
-              herramienta, en qué capa vive y cuándo conviene no usarla.
+              Cada herramienta responde a una necesidad concreta del proyecto: diseño visual y
+              desarrollo web completo, modelado 3D, sistemas gráficos de bajo nivel o automatización
+              de ingeniería.
             </p>
 
             <div className="mt-8 border border-line bg-surface/30 p-5">
               <p className="mono-label text-amber">// Criterio</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                No persigo el stack más grande. Prefiero el mínimo que resuelve el problema hoy y no
-                hipoteca el mantenimiento de mañana.
+                Selecciono las tecnologías según el problema real que hay que resolver: claridad
+                visual y mantenimiento limpio en web y 3D, control directo de memoria y GPU en
+                sistemas, y verificación reproducible en flujos con IA.
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/60">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/85">
               <span>
                 <span className="text-bone">{String(totalItems).padStart(2, "0")}</span> herramientas
               </span>
               <span>
                 <span className="text-bone">04</span> capas
               </span>
-              <span className="text-muted/35">Selecciona para ver detalle</span>
+              <span className="text-muted/70">Selecciona una capa para ver detalle</span>
             </div>
           </Reveal>
 
@@ -56,14 +58,14 @@ export function Stack() {
                 type="button"
                 onClick={() => setActive("all")}
                 aria-pressed={active === "all"}
-                className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
                   active === "all"
                     ? "border-amber bg-amber text-ink"
                     : "border-line text-muted hover:border-bone/30 hover:text-bone"
                 }`}
               >
                 Todas
-                <span className={active === "all" ? "text-ink/60" : "text-muted/40"}>{totalItems}</span>
+                <span className={active === "all" ? "text-ink/75" : "text-muted/75"}>{totalItems}</span>
               </button>
 
               {stackLayers.map((layer) => (
@@ -72,14 +74,14 @@ export function Stack() {
                   type="button"
                   onClick={() => setActive(layer.id)}
                   aria-pressed={active === layer.id}
-                  className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                  className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
                     active === layer.id
                       ? "border-amber bg-amber text-ink"
                       : "border-line text-muted hover:border-bone/30 hover:text-bone"
                   }`}
                 >
                   {layer.name}
-                  <span className={active === layer.id ? "text-ink/60" : "text-muted/40"}>
+                  <span className={active === layer.id ? "text-ink/75" : "text-muted/75"}>
                     {String(layer.items.length).padStart(2, "0")}
                   </span>
                 </button>
@@ -99,17 +101,17 @@ export function Stack() {
                     <div key={layer.id} className="bg-ink p-5">
                       <div className="flex items-center justify-between gap-4">
                         <span className="mono-label text-amber">{layer.index} / Capa</span>
-                        <span className="mono-label text-muted/35">
+                        <span className="mono-label text-muted/80">
                           {String(layer.items.length).padStart(2, "0")}
                         </span>
                       </div>
                       <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">{layer.name}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-muted/70">{layer.tagline}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted/85">{layer.tagline}</p>
                       <ul className="mt-4 border-t border-line">
                         {layer.items.map((item) => (
                           <li
                             key={item.name}
-                            className="border-b border-line py-2.5 font-mono text-[10px] uppercase tracking-[0.07em] text-bone/65 last:border-b-0"
+                            className="border-b border-line py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-bone/80 last:border-b-0"
                           >
                             {item.name}
                           </li>
@@ -127,7 +129,7 @@ export function Stack() {
                       </p>
                       <p className="mt-3 text-sm text-muted">{activeLayer.tagline}</p>
                     </div>
-                    <span className="mono-label shrink-0 text-muted/40">
+                    <span className="mono-label shrink-0 text-muted/80">
                       {String(activeLayer.items.length).padStart(2, "0")} tools
                     </span>
                   </div>
@@ -138,11 +140,11 @@ export function Stack() {
                         key={item.name}
                         className="grid grid-cols-[1.75rem_1fr] gap-x-3 gap-y-2 px-5 py-4 sm:grid-cols-[2.25rem_1fr_1.1fr] sm:items-baseline sm:gap-4"
                       >
-                        <span className="font-mono text-[9px] tracking-[0.1em] text-muted/35">
+                        <span className="font-mono text-[10px] tracking-[0.1em] text-muted/75">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span className="text-sm font-medium text-bone">{item.name}</span>
-                        <span className="col-start-2 text-xs leading-relaxed text-muted/80 sm:col-start-auto">
+                        <span className="col-start-2 text-xs leading-relaxed text-muted/90 sm:col-start-auto">
                           {item.note}
                         </span>
                       </li>
@@ -152,8 +154,8 @@ export function Stack() {
               ) : null}
             </div>
 
-            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.14em] text-muted/35">
-              // Capas, no jerarquías. La herramienta se elige por problema.
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/75">
+              // 4 capas técnicas · {totalItems} herramientas elegidas según dominio y caso de uso.
             </p>
           </Reveal>
         </div>

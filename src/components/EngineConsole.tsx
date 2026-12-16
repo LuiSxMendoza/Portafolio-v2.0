@@ -233,7 +233,7 @@ export function EngineConsole() {
         <span
           ref={readoutRef}
           aria-hidden="true"
-          className="font-mono text-[9px] tracking-[0.12em] text-muted/70 tabular-nums"
+          className="font-mono text-[10px] tracking-[0.12em] text-muted/85 tabular-nums"
         >
           X 000 / Y 000
         </span>
@@ -251,31 +251,35 @@ export function EngineConsole() {
         <span aria-hidden="true" className="absolute bottom-3 left-3 h-3 w-3 border-b border-l border-amber/30" />
         <span aria-hidden="true" className="absolute bottom-3 right-3 h-3 w-3 border-b border-r border-amber/30" />
 
-        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.18em] text-muted/55 sm:text-[9px]">
+        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-muted/80">
           Mueve el cursor / toca la retícula
         </span>
       </div>
 
-      <div className="border-t border-line bg-ink/75 p-4 font-mono text-[9px] leading-relaxed text-bone/75 sm:text-[10px]">
+      <div className="border-t border-line bg-ink/75 p-4 font-mono text-[11px] leading-relaxed text-bone/85">
         <div className="flex items-center justify-between text-muted">
           <span>jlm@lab:~$</span>
           <span className="text-amber">● live</span>
         </div>
-        <div className="mt-2 space-y-1">
+        <div className="mt-2 space-y-1.5">
           <p>
             <span className="text-amber">$</span> stack --surface
           </p>
           <p className="flex gap-3">
-            <span className="w-14 shrink-0 text-muted">web</span>
-            <span className="min-w-0">javascript · php · mysql · sass · woocommerce</span>
+            <span className="w-16 shrink-0 text-muted">web</span>
+            <span className="min-w-0">javascript · php · mysql · react · sass · tailwind</span>
           </p>
           <p className="flex gap-3">
-            <span className="w-14 shrink-0 text-muted">systems</span>
-            <span className="min-w-0">c++20 · vulkan · performance</span>
+            <span className="w-16 shrink-0 text-muted">design</span>
+            <span className="min-w-0">ui/ux · illustrator · photoshop · blender 3d</span>
           </p>
           <p className="flex gap-3">
-            <span className="w-14 shrink-0 text-muted">agents</span>
-            <span className="min-w-0">orchestration · structured prompts · automation</span>
+            <span className="w-16 shrink-0 text-muted">systems</span>
+            <span className="min-w-0">c++20 · rust · python · vulkan · dx12</span>
+          </p>
+          <p className="flex gap-3">
+            <span className="w-16 shrink-0 text-muted">agents</span>
+            <span className="min-w-0">workflows · specs · human review</span>
           </p>
           <p className="terminal-caret text-muted">ready</p>
         </div>

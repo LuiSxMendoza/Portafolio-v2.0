@@ -1,3 +1,4 @@
+import { certifications } from "../data/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -8,19 +9,19 @@ const cardClass =
   "group relative flex h-full flex-col justify-between bg-ink p-6 transition-colors duration-300 hover:bg-surface/45 md:p-8";
 
 const eyebrowClass = "mono-label text-amber";
-const sideLabelClass = "mono-label text-muted/45";
+const sideLabelClass = "mono-label text-muted/75";
 const titleClass = "mt-7 text-[1.6rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-3xl";
 const bodyClass = "mt-4 text-sm leading-relaxed text-muted";
 
 const businessSteps = [
-  { label: "Negocio", note: "modelo" },
-  { label: "Producto", note: "alcance" },
-  { label: "Código", note: "sistema" },
+  { label: "Negocio", note: "estructura" },
+  { label: "UI & 3D", note: "visual" },
+  { label: "Código", note: "producto" },
 ];
 
-const webStack = ["JavaScript", "PHP", "MySQL", "SASS", "WooCommerce", "WordPress"];
+const webStack = ["JavaScript", "React", "PHP", "MySQL", "SASS", "Tailwind"];
 
-const agentSteps = ["Contexto", "Prompt", "Agente", "Revisión humana", "Integración"];
+const agentSteps = ["AGENTS.md", "Alcance acotado", "Build & Tests", "Revisión humana", "Integración"];
 
 export function Profile() {
   return (
@@ -33,11 +34,11 @@ export function Profile() {
             label="Perfil & enfoque"
             title={
               <>
-                Pienso en el negocio.
-                <span className="block text-muted">Construyo con ingeniería.</span>
+                Diseño y desarrollo web.
+                <span className="block text-muted">Ingeniería en cada capa.</span>
               </>
             }
-            description="Cuatro frentes que se cruzan: producto, web, sistemas y automatización. El mismo criterio en todos: entender el problema antes de escribir la primera línea."
+            description="Cuatro áreas de trabajo que se conectan entre sí: base en negocio y diseño visual, desarrollo web completo, sistemas gráficos de bajo nivel y flujos estructurados con agentes de IA."
           />
         </Reveal>
 
@@ -46,15 +47,16 @@ export function Profile() {
             <article className={cardClass}>
               <span aria-hidden="true" className={accentLine} />
               <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className={eyebrowClass}>A / Negocio</span>
-                  <span className={sideLabelClass}>Estrategia</span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className={eyebrowClass}>A / Negocio &amp; Diseño Visual</span>
+                  <span className={sideLabelClass}>Base visual</span>
                 </div>
-                <h3 className={titleClass}>Negocio antes que feature.</h3>
+                <h3 className={titleClass}>Estructura, diseño UI y 3D.</h3>
                 <p className={bodyClass}>
-                  Vengo de Administración de Empresas. Antes de elegir una tecnología, entiendo el
-                  modelo, el margen y el coste de mantenimiento. Eso define qué se construye, qué se
-                  descarta y qué se puede sostener en el tiempo.
+                  Formación en Administración de Empresas combinada con diseño gráfico, UI
+                  (Illustrator, Photoshop) y modelado 3D en Blender aplicado al modding de
+                  videojuegos. Pensar estructura, claridad visual y sostenibilidad antes de escribir
+                  código.
                 </p>
               </div>
 
@@ -63,23 +65,23 @@ export function Profile() {
                   {businessSteps.map((step, index) => (
                     <div key={step.label} className="contents">
                       <div className="border border-line px-1.5 py-2.5 text-center">
-                        <span className="block font-mono text-[8px] uppercase tracking-[0.1em] text-bone/80 sm:text-[9px]">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-bone/90">
                           {step.label}
                         </span>
-                        <span className="mt-1 block font-mono text-[7px] uppercase tracking-[0.08em] text-muted/55 sm:text-[8px]">
+                        <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.08em] text-muted/80">
                           {step.note}
                         </span>
                       </div>
                       {index < businessSteps.length - 1 ? (
-                        <span aria-hidden="true" className="font-mono text-[10px] text-amber/70">
+                        <span aria-hidden="true" className="font-mono text-xs text-amber/80">
                           →
                         </span>
                       ) : null}
                     </div>
                   ))}
                 </div>
-                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/55">
-                  Formación — ADE → Desarrollo
+                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/80">
+                  Base — ADE · Illustrator · Photoshop · Blender 3D
                 </p>
               </div>
             </article>
@@ -89,15 +91,15 @@ export function Profile() {
             <article className={cardClass}>
               <span aria-hidden="true" className={accentLine} />
               <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className={eyebrowClass}>B / Web</span>
-                  <span className={sideLabelClass}>Freelance</span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className={eyebrowClass}>B / Desarrollo Web</span>
+                  <span className={sideLabelClass}>Full Stack</span>
                 </div>
-                <h3 className={titleClass}>Web freelance, punta a punta.</h3>
+                <h3 className={titleClass}>Sitios y aplicaciones web.</h3>
                 <p className={bodyClass}>
-                  Sitios, aplicaciones y tiendas a medida para negocios reales. Del diseño de la
-                  información al despliegue: PHP, JavaScript, MySQL, SASS y WooCommerce cuando el
-                  catálogo y el checkout son el producto.
+                  Construcción punta a punta de sitios, interfaces y aplicaciones web dinámicas
+                  conectadas a bases de datos. Trabajo con HTML5, CSS3/SASS, Tailwind CSS,
+                  JavaScript, React, PHP y MySQL.
                 </p>
               </div>
 
@@ -106,14 +108,14 @@ export function Profile() {
                   {webStack.map((item) => (
                     <span
                       key={item}
-                      className="border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-muted"
+                      className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-bone/80"
                     >
                       {item}
                     </span>
                   ))}
                 </div>
-                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/55">
-                  Entrega — Brief → Deploy
+                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/80">
+                  Entrega — Diseño → Producción
                 </p>
               </div>
             </article>
@@ -123,21 +125,20 @@ export function Profile() {
             <article className={cardClass}>
               <span aria-hidden="true" className={accentLine} />
               <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className={eyebrowClass}>C / Sistemas</span>
-                  <span className={sideLabelClass}>Laboratorio</span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className={eyebrowClass}>C / Sistemas &amp; Gráficos</span>
+                  <span className={sideLabelClass}>Bajo nivel</span>
                 </div>
-                <h3 className={titleClass}>Laboratorio de bajo nivel.</h3>
+                <h3 className={titleClass}>Portabilidad y APIs gráficas.</h3>
                 <p className={bodyClass}>
-                  C++20 y Vulkan para entender qué ocurre en cada frame: emulación, pipeline gráfico,
-                  sincronización y tooling. Proyectos experimentales con presupuesto de rendimiento
-                  explícito, no demos de escaparate.
+                  Investigación en ingeniería inversa y portabilidad de consola a PC con C++20,
+                  Rust, Vulkan 1.3, DirectX 12 y tooling de diagnóstico en Python.
                 </p>
               </div>
 
               <div className="mt-8">
-                <div className="flex items-baseline justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.1em]">
-                  <span className="text-muted/60">Frame budget</span>
+                <div className="flex items-baseline justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.1em]">
+                  <span className="text-muted/85">Frame budget</span>
                   <span className="text-amber">16.6 ms / 60 fps</span>
                 </div>
                 <div aria-hidden="true" className="mt-2 flex h-2 gap-px bg-line">
@@ -146,14 +147,14 @@ export function Profile() {
                   <span className="w-[52%] bg-amber/70" />
                   <span className="w-[18%] bg-bone/15" />
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[8px] uppercase tracking-[0.1em] text-muted/55">
-                  <span>Setup</span>
-                  <span>Sync</span>
+                <div className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-muted/80">
+                  <span>Decode</span>
+                  <span>IR / SSA</span>
                   <span>GPU</span>
                   <span>Present</span>
                 </div>
-                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/55">
-                  Experimental — C++20 / Vulkan
+                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/80">
+                  Investigación — C++20 · Rust · Vulkan / DX12
                 </p>
               </div>
             </article>
@@ -163,15 +164,16 @@ export function Profile() {
             <article className={cardClass}>
               <span aria-hidden="true" className={accentLine} />
               <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className={eyebrowClass}>D / IA</span>
-                  <span className={sideLabelClass}>Workflow</span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className={eyebrowClass}>D / Flujos con Agentes IA</span>
+                  <span className={sideLabelClass}>Gobernanza</span>
                 </div>
-                <h3 className={titleClass}>Agentes con estructura, no con magia.</h3>
+                <h3 className={titleClass}>Agentes con reglas y verificación.</h3>
                 <p className={bodyClass}>
-                  Diseño contextos, prompts y workflows para que los agentes de código trabajen sobre
-                  proyectos complejos con reglas explícitas, criterios de aceptación y puntos de
-                  revisión. Automatizo el ciclo, no el juicio.
+                  Dirección de agentes de programación sobre proyectos complejos mediante reglas
+                  explícitas (<code className="font-mono text-xs text-bone/90">AGENTS.md</code>),
+                  alcance acotado, compilación/tests verificables y revisión humana en cada
+                  integración.
                 </p>
               </div>
 
@@ -180,25 +182,101 @@ export function Profile() {
                   {agentSteps.map((step, index) => (
                     <li
                       key={step}
-                      className="flex items-center gap-3 border-b border-line px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] last:border-b-0"
+                      className="flex items-center gap-3 border-b border-line px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] last:border-b-0"
                     >
-                      <span className="text-muted/45">0{index + 1}</span>
-                      <span className={`flex-1 ${index === 3 ? "text-amber" : "text-bone/75"}`}>
+                      <span className="text-muted/75">0{index + 1}</span>
+                      <span className={`flex-1 ${index === 3 ? "text-amber" : "text-bone/85"}`}>
                         {step}
                       </span>
-                      <span className={index === 3 ? "text-amber" : "text-muted/35"}>
+                      <span className={index === 3 ? "text-amber" : "text-muted/65"}>
                         {index === 3 ? "GATE" : "→"}
                       </span>
                     </li>
                   ))}
                 </ol>
-                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/55">
+                <p className="mono-label mt-5 border-t border-line pt-3 text-muted/80">
                   Método — Human in the loop
                 </p>
               </div>
             </article>
           </Reveal>
         </div>
+
+        <Reveal delay={180}>
+          <div className="mt-8 border border-line bg-surface/20">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-ink/60 px-4 py-3 sm:px-6">
+              <h3 className="mono-label text-amber">// Formación &amp; Certificaciones</h3>
+              <span className="mono-label text-muted/80">
+                {String(certifications.length).padStart(2, "0")} registros
+              </span>
+            </div>
+
+            <div className="hidden border-b border-line bg-ink/35 px-6 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/75 md:grid md:grid-cols-[6.25rem_minmax(0,1.6fr)_minmax(0,1.05fr)_minmax(0,0.9fr)] md:gap-6">
+              <span>Año</span>
+              <span>Certificación / Formación</span>
+              <span>Institución / Detalle</span>
+              <span className="text-right">Enlace / ID</span>
+            </div>
+
+            <ul className="divide-y divide-line">
+              {certifications.map((item) => (
+                <li
+                  key={`${item.year}-${item.title}`}
+                  className="px-4 py-4 transition-colors hover:bg-surface/40 sm:px-6"
+                >
+                  <div className="grid gap-2 md:grid-cols-[6.25rem_minmax(0,1.6fr)_minmax(0,1.05fr)_minmax(0,0.9fr)] md:items-baseline md:gap-6">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 md:block">
+                      <span className="shrink-0 font-mono text-xs font-medium tracking-[0.06em] text-amber tabular-nums">
+                        {item.year}
+                      </span>
+                      <div className="min-w-0 text-right md:hidden">
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-bone/90 transition-colors hover:border-amber hover:text-amber"
+                          >
+                            Certificado
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : item.credential ? (
+                          <span className="font-mono text-[10px] tracking-[0.04em] text-muted/85">
+                            {item.credential}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <p className="text-sm font-medium leading-snug text-bone/95">{item.title}</p>
+
+                    <p className="font-mono text-[11px] leading-relaxed text-muted">
+                      {item.institution}
+                    </p>
+
+                    <div className="hidden text-right md:block">
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-bone/90 transition-colors hover:border-amber hover:text-amber"
+                        >
+                          <span>Ver certificado</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : item.credential ? (
+                        <span className="break-words font-mono text-[11px] tracking-[0.04em] text-muted/85">
+                          {item.credential}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

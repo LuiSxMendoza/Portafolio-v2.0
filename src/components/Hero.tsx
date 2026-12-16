@@ -3,13 +3,14 @@ import { EngineConsole } from "./EngineConsole";
 import { site } from "../data/site";
 
 const ticker = [
-  "Full Stack",
+  "Desarrollo Web",
+  "Diseño UI",
+  "Blender 3D",
   "C++20",
+  "Rust",
   "Vulkan",
-  "Emulación",
-  "WooCommerce",
+  "DX12",
   "Agentes IA",
-  "Automatización",
 ];
 
 export function Hero() {
@@ -29,33 +30,37 @@ export function Hero() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col lg:col-span-7">
             <div className="hero-rise flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-              <span className="mono-label text-amber">Full Stack · Sistemas · IA aplicada</span>
-              <span className="mono-label text-muted/60">Portafolio / 2026</span>
+              <span className="mono-label text-amber">
+                Desarrollo &amp; Diseño Web · Sistemas · IA aplicada
+              </span>
+              <span className="mono-label text-muted/80">Portafolio / 2026</span>
             </div>
 
             <h1
               className="hero-rise mt-8 text-balance text-[clamp(2.45rem,5.6vw,5.2rem)] font-semibold leading-[0.93] tracking-[-0.045em]"
               style={{ "--d": "80ms" } as CSSProperties}
             >
-              <span className="block">Web que resuelve</span>
+              <span className="block">Desarrollo y diseño</span>
               <span className="block">
-                el negocio<span className="text-amber">.</span>
+                web a medida<span className="text-amber">.</span>
               </span>
               <span className="mt-3 block text-[0.62em] leading-[1.03] text-muted sm:mt-4">
-                Sistemas que entienden
+                Del diseño visual y 3D
                 <br />
-                <span className="text-bone">la máquina</span>
+                <span className="text-bone">al código de bajo nivel</span>
                 <span className="text-amber">.</span>
               </span>
             </h1>
 
             <p
-              className="hero-rise mt-8 max-w-[35rem] text-pretty text-[15px] leading-relaxed text-muted sm:text-base"
+              className="hero-rise mt-8 max-w-[36rem] text-pretty text-[15px] leading-relaxed text-muted sm:text-base"
               style={{ "--d": "160ms" } as CSSProperties}
             >
-              Soy Juan Luis Martínez Mendoza, desarrollador Full Stack autodidacta. Construyo sitios,
-              aplicaciones y tiendas a medida; experimento con C++20 y Vulkan; y dirijo agentes de IA
-              con workflows estructurados, revisión humana y criterio de ingeniería.
+              Soy Juan Luis Martínez Mendoza, desarrollador y diseñador web Full Stack. Diseño y
+              construyo sitios, interfaces y aplicaciones dinámicas conectadas a bases de datos;
+              combino el trabajo web con diseño visual y modelado 3D (Illustrator, Photoshop y
+              Blender), investigación de bajo nivel en C++20, Rust, Vulkan y DirectX 12, y flujos
+              estructurados con agentes de IA.
             </p>
 
             <div
@@ -89,20 +94,20 @@ export function Hero() {
             </div>
 
             <dl
-              className="hero-rise mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-3 lg:mt-auto lg:pt-6"
+              className="hero-rise mt-10 grid grid-cols-1 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-3 lg:mt-auto lg:pt-6"
               style={{ "--d": "320ms" } as CSSProperties}
             >
               <div>
-                <dt className="mono-label text-muted/60">Base</dt>
-                <dd className="mt-2 text-xs text-bone/85 sm:text-[13px]">ADE → Desarrollo</dd>
+                <dt className="mono-label text-muted/80">Base</dt>
+                <dd className="mt-2 text-[13px] text-bone/90">ADE · Diseño &amp; Desarrollo Web</dd>
               </div>
               <div>
-                <dt className="mono-label text-muted/60">Web</dt>
-                <dd className="mt-2 text-xs text-bone/85 sm:text-[13px]">Full Stack / Commerce</dd>
+                <dt className="mono-label text-muted/80">Web &amp; Visual</dt>
+                <dd className="mt-2 text-[13px] text-bone/90">Full Stack · UI / 3D / Blender</dd>
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <dt className="mono-label text-muted/60">Systems</dt>
-                <dd className="mt-2 text-xs text-bone/85 sm:text-[13px]">C++20 / Vulkan</dd>
+              <div>
+                <dt className="mono-label text-muted/80">Systems</dt>
+                <dd className="mt-2 text-[13px] text-bone/90">C++20 · Rust · Vulkan / DX12</dd>
               </div>
             </dl>
           </div>
@@ -115,12 +120,12 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-3 border-y border-line py-3 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8">
+        <div className="mt-14 grid gap-3 border-y border-line py-3.5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8">
           <span className="mono-label flex items-center gap-2 text-amber">
             <span aria-hidden="true" className="h-px w-6 bg-amber/60" />
             Índice técnico
           </span>
-          <p className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted">
+          <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted sm:text-[11px]">
             {ticker.join("  /  ")}
           </p>
         </div>
