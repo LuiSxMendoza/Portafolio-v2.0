@@ -33,7 +33,7 @@ export type Project = {
   points: string[];
   tags: string[];
   links: Array<{ label: string; href: string }>;
-  visual: "dx12" | "hybrid" | "governance";
+  visual: "ovrd" | "dx12" | "hybrid" | "governance";
   reverse?: boolean;
 };
 
@@ -105,7 +105,7 @@ export const stackLayers: StackLayer[] = [
       { name: "HTML5", note: "Estructura semántica, accesible y preparada para SEO." },
       { name: "CSS3 / SASS", note: "Maquetación con Grid/Flexbox, sistemas visuales y estilos modulares." },
       { name: "Tailwind CSS", note: "Implementación ágil de interfaces y componentes consistentes." },
-      { name: "JavaScript", note: "Lógica del lado cliente, interactividad y aplicaciones dinámicas." },
+      { name: "JavaScript / TypeScript", note: "Lógica cliente/servidor, tipado estricto, SSR e interactividad." },
       { name: "React", note: "Arquitectura por componentes y manejo de estado para producto web." },
       { name: "Illustrator & Photoshop", note: "Diseño de interfaz, gráficos vectoriales y preparación de recursos visuales." },
       { name: "Blender (Modelado 3D & Modding)", note: "Modelado 3D, materiales y assets aplicados al modding de videojuegos." },
@@ -115,13 +115,14 @@ export const stackLayers: StackLayer[] = [
     id: "backend",
     index: "02",
     name: "Backend, Datos & Scripting",
-    tagline: "Lógica de servidor, persistencia relacional, scripting y despliegue.",
+    tagline: "Lógica de servidor, persistencia relacional, automatización y despliegue.",
     items: [
       { name: "PHP", note: "Lógica de servidor para sitios y aplicaciones web dinámicas." },
-      { name: "MySQL", note: "Modelado relacional, consultas y persistencia de datos." },
+      { name: "MySQL / SQLite", note: "Modelado relacional, consultas y persistencia de datos en servidor o local." },
       { name: "Python", note: "Scripting, pruebas automatizadas, inspección de frames y herramientas de análisis." },
       { name: "Integración Web & APIs", note: "Conexión entre frontend, servidor, bases de datos y servicios externos." },
-      { name: "Git / GitHub & Despliegue", note: "Control de versiones, flujo de ramas y publicación en producción." },
+      { name: "Bots de Discord & Automatización", note: "Sincronización bidireccional de foros, catálogos y enrutamiento de pedidos." },
+      { name: "Google Cloud · GitHub CI/CD", note: "Control de versiones, flujo de ramas y despliegue automático en producción." },
     ],
   },
   {
@@ -154,8 +155,30 @@ export const stackLayers: StackLayer[] = [
 
 export const projects: Project[] = [
   {
-    id: "rdna2-dx12-vulkan-translation",
+    id: "ovrd-deck-platform",
     index: "01",
+    kicker: "Web Full Stack & Automatización",
+    title: "OVRD-DECK — Plataforma Web Full Stack & Bot de Discord",
+    status: "PRODUCCIÓN · REPO PRIVADO",
+    summary:
+      "Plataforma web en producción para mi marca y comunidad de modding 3D (365+ miembros). Usa foros de Discord como CMS gestionado por un bot propio que sincroniza automáticamente el catálogo de mods y DLCs hacia SQLite filtrando por la versión activa del juego, mientras enruta cotizaciones y pedidos desde la web hacia un canal privado en Discord. Desplegada en Google Cloud con despliegue automático desde GitHub.",
+    points: [
+      "Sincronización bidireccional con Discord: un bot propio lee los foros de Mods y DLCs, filtra por versión activa (v1.62) y mantiene actualizado el catálogo en SQLite.",
+      "Gestión de pedidos integrada: el formulario de cotizaciones (/pedidos) envía solicitudes directamente a un canal privado de atención en Discord.",
+      "Construida en TypeScript con renderizado SSR, feed de YouTube, encuestas, microinteracciones propias y CI/CD automático desde GitHub privado hacia Google Cloud.",
+    ],
+    tags: ["TypeScript", "SQLite", "Discord-Bot", "Google-Cloud", "CI/CD"],
+    links: [
+      {
+        label: "Ver en producción",
+        href: "https://ovrd-deck-prod.duckdns.org/",
+      },
+    ],
+    visual: "ovrd",
+  },
+  {
+    id: "rdna2-dx12-vulkan-translation",
+    index: "02",
     kicker: "Sistemas & Gráficos (DX12 / Vulkan)",
     title: "Capa de Traducción D3D12.X / RDNA2 → DirectX 12 & Vulkan",
     status: "ACTIVO · v0.10-dx12",
@@ -178,10 +201,11 @@ export const projects: Project[] = [
       },
     ],
     visual: "dx12",
+    reverse: true,
   },
   {
     id: "yotei-vk-hybrid-runtime",
-    index: "02",
+    index: "03",
     kicker: "Runtime Híbrido Rust + C++20",
     title: "yotei-vk — Runtime Híbrido Rust & C++20 / Vulkan 1.3",
     status: "EN DESARROLLO · pre-v0.07",
@@ -200,11 +224,10 @@ export const projects: Project[] = [
       },
     ],
     visual: "hybrid",
-    reverse: true,
   },
   {
     id: "multi-agent-code-governance",
-    index: "03",
+    index: "04",
     kicker: "IA & Gobernanza de Código",
     title: "Gobernanza Multi-Agente para Proyectos Complejos",
     status: "EN PRODUCCIÓN EN REPOS",
@@ -227,5 +250,6 @@ export const projects: Project[] = [
       },
     ],
     visual: "governance",
+    reverse: true,
   },
 ];

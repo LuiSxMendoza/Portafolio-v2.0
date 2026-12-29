@@ -2,7 +2,7 @@
 
 Sitio en producción: https://portafolio-lm.pages.dev/
 
-Portafolio personal de una sola página con perfil profesional, certificaciones, proyectos públicos en GitHub, stack técnico y contacto. Estética editorial técnica en fondo oscuro, acento ámbar y tipografía Space Grotesk + JetBrains Mono.
+Portafolio personal de una sola página con perfil profesional, certificaciones, plataforma web en producción, proyectos públicos en GitHub, stack técnico y contacto. Estética editorial técnica en fondo oscuro, acento ámbar y tipografía Space Grotesk + JetBrains Mono.
 
 ## Stack
 
@@ -38,7 +38,7 @@ src/
     Hero.tsx               hero asimétrico y CTAs
     EngineConsole.tsx      canvas con retícula reactiva al cursor y terminal técnica
     Profile.tsx            perfil en cuatro bloques y registro de certificaciones
-    Projects.tsx           proyectos públicos en GitHub con esquemas técnicos
+    Projects.tsx           cuatro proyectos con diagramas técnicos propios
     Stack.tsx              stack por capas con filtros interactivos
     Contact.tsx            copia de correo y formulario con validación
     Footer.tsx             índice, contacto y reloj UTC

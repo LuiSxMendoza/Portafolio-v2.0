@@ -267,7 +267,7 @@ export function EngineConsole() {
           </p>
           <p className="flex gap-3">
             <span className="w-16 shrink-0 text-muted">web</span>
-            <span className="min-w-0">javascript · php · mysql · react · sass · tailwind</span>
+            <span className="min-w-0">typescript · javascript · php · sql · react · sass · tailwind</span>
           </p>
           <p className="flex gap-3">
             <span className="w-16 shrink-0 text-muted">design</span>

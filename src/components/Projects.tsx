@@ -10,6 +10,13 @@ const panelClass =
 const panelHeadClass =
   "flex flex-wrap items-center justify-between gap-2 border-b border-line bg-ink/45 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em]";
 
+const ovrdStages = [
+  { name: "DISCORD FORUMS & BOT", detail: "lectura · filtro v1.62" },
+  { name: "SQLITE + TYPESCRIPT", detail: "persistencia · SSR · catálogo" },
+  { name: "WEB OVRD-DECK (/pedidos)", detail: "flujo inverso → canal privado" },
+  { name: "GITHUB → GOOGLE CLOUD", detail: "push → deploy automático" },
+];
+
 const dx12Stages = [
   { name: "RDNA2 ISA (GFX10)", detail: "decoder / cfg" },
   { name: "IR SSA", detail: "optimizer / validation" },
@@ -46,11 +53,60 @@ const governanceFlow = [
   { step: "BLOQUEOS_SUPERADOS.md", role: "causa raíz" },
 ];
 
+function OvrdVisual() {
+  return (
+    <div aria-hidden="true" className={panelClass}>
+      <div className={panelHeadClass}>
+        <span className="text-muted">Fig. 01 / Arquitectura en Producción</span>
+        <span className="text-amber">SSR · BOT · GCP</span>
+      </div>
+      <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
+        <div className="border border-line bg-ink/60">
+          {ovrdStages.map((stage, index) => (
+            <div
+              key={stage.name}
+              className="flex flex-col gap-1 border-b border-line px-3.5 py-3 last:border-b-0 sm:flex-row sm:items-center sm:gap-3"
+            >
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[10px] tracking-[0.1em] text-amber">
+                  0{index + 1}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-bone/90">
+                  {stage.name}
+                </span>
+              </div>
+              <span className="pl-6 font-mono text-[10px] text-muted/85 sm:ml-auto sm:pl-0 sm:text-right">
+                {stage.detail}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 border border-line bg-ink/50 px-3.5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
+            <span className="text-muted/85">Sincronización bidireccional</span>
+            <span className="text-amber">Google Cloud · CI/CD</span>
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-bone/80">
+            <span>DISCORD</span>
+            <span className="text-amber">→</span>
+            <span>SQLITE</span>
+            <span className="text-amber">→</span>
+            <span>WEB /pedidos</span>
+            <span className="text-amber">→</span>
+            <span className="text-amber">CANAL PRIVADO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Dx12Visual() {
   return (
     <div aria-hidden="true" className={panelClass}>
       <div className={panelHeadClass}>
-        <span className="text-muted">Fig. 01 / Render Graph</span>
+        <span className="text-muted">Fig. 02 / Render Graph</span>
         <span className="text-amber">DX12 · VULKAN</span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
@@ -99,7 +155,7 @@ function HybridVisual() {
   return (
     <div aria-hidden="true" className={panelClass}>
       <div className={panelHeadClass}>
-        <span className="text-muted">Fig. 02 / Esquema Híbrido</span>
+        <span className="text-muted">Fig. 03 / Esquema Híbrido</span>
         <span className="text-amber">RUST + C++20</span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
@@ -138,7 +194,7 @@ function GovernanceVisual() {
   return (
     <div aria-hidden="true" className={panelClass}>
       <div className={panelHeadClass}>
-        <span className="text-muted">Fig. 03 / Flujo de Gobernanza</span>
+        <span className="text-muted">Fig. 04 / Flujo de Gobernanza</span>
         <span className="text-amber">HUMAN GATE</span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
@@ -178,6 +234,7 @@ function GovernanceVisual() {
 }
 
 function ProjectVisual({ variant }: { variant: Project["visual"] }) {
+  if (variant === "ovrd") return <OvrdVisual />;
   if (variant === "dx12") return <Dx12Visual />;
   if (variant === "hybrid") return <HybridVisual />;
   return <GovernanceVisual />;
@@ -271,11 +328,11 @@ export function Projects() {
             label="Proyectos"
             title={
               <>
-                Proyectos públicos.
-                <span className="block text-muted">Código verificable en GitHub.</span>
+                Producción y repositorios.
+                <span className="block text-muted">Plataforma web viva y código verificable en GitHub.</span>
               </>
             }
-            description="Repositorios abiertos de investigación independiente en ingeniería inversa, compiladores de shaders y traducción de APIs gráficas (sin activos de terceros), junto con mi flujo de gobernanza multi-agente."
+            description="Aquí conviven mi plataforma web en producción para comunidad de modding 3D y mis repositorios técnicos públicos en GitHub: ingeniería inversa, compiladores de shaders, traducción de APIs gráficas (sin activos de terceros) y gobernanza multi-agente."
           />
         </Reveal>
 

@@ -25,10 +25,10 @@ const initialValues: FormValues = {
 };
 
 const projectOptions = [
-  "Web / aplicación",
-  "E-commerce",
-  "Sistemas / bajo nivel",
-  "IA / automatización",
+  "Sitio o aplicación web",
+  "Diseño UI / Visual",
+  "Integración / Bot / Automatización",
+  "Consulta técnica",
   "Otro",
 ];
 
@@ -214,7 +214,7 @@ export function Contact() {
                 <span className="block text-muted">hay que construir.</span>
               </>
             }
-            description="Si tienes un producto web, una tienda o un problema técnico concreto, escribe con contexto. Respondo con una lectura directa del alcance, los riesgos y el siguiente paso."
+            description="Si tienes un producto web, una integración o un problema técnico concreto, escribe con contexto. Respondo con una lectura directa del alcance, los riesgos y el siguiente paso."
           />
         </Reveal>
 
