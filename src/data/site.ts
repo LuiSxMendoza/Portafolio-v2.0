@@ -32,8 +32,9 @@ export type Project = {
   summary: string;
   points: string[];
   tags: string[];
-  links: Array<{ label: string; href: string }>;
-  visual: "ovrd" | "dx12" | "hybrid" | "governance";
+  availabilityNote?: string;
+  links: Array<{ label: string; href: string; external?: boolean }>;
+  visual: "ovrd" | "vexunlock" | "dx12" | "hybrid";
   reverse?: boolean;
 };
 
@@ -100,13 +101,14 @@ export const stackLayers: StackLayer[] = [
     id: "frontend",
     index: "01",
     name: "Frontend & Diseño Visual",
-    tagline: "Interfaces web responsivas, diseño gráfico/UI y modelado 3D.",
+    tagline: "Interfaces web y desktop responsivas, diseño gráfico/UI y modelado 3D.",
     items: [
       { name: "HTML5", note: "Estructura semántica, accesible y preparada para SEO." },
       { name: "CSS3 / SASS", note: "Maquetación con Grid/Flexbox, sistemas visuales y estilos modulares." },
       { name: "Tailwind CSS", note: "Implementación ágil de interfaces y componentes consistentes." },
       { name: "JavaScript / TypeScript", note: "Lógica cliente/servidor, tipado estricto, SSR e interactividad." },
       { name: "React", note: "Arquitectura por componentes y manejo de estado para producto web." },
+      { name: "Tauri v2 (Desktop)", note: "Aplicaciones de escritorio nativas con interfaz React/TypeScript y núcleo Rust." },
       { name: "Illustrator & Photoshop", note: "Diseño de interfaz, gráficos vectoriales y preparación de recursos visuales." },
       { name: "Blender (Modelado 3D & Modding)", note: "Modelado 3D, materiales y assets aplicados al modding de videojuegos." },
     ],
@@ -128,11 +130,12 @@ export const stackLayers: StackLayer[] = [
   {
     id: "systems",
     index: "03",
-    name: "Sistemas & Gráficos",
-    tagline: "Traducción de APIs gráficas, runtimes nativos y diagnóstico de bajo nivel.",
+    name: "Sistemas, Nativo & Gráficos",
+    tagline: "Software nativo multiplataforma, traducción de APIs gráficas y diagnóstico de bajo nivel.",
     items: [
-      { name: "C++20", note: "Sistemas de bajo nivel, renderers, gestión de memoria y rendimiento." },
-      { name: "Rust", note: "Núcleos seguros, cargadores binarios, VFS y puentes FFI con C/C++." },
+      { name: "C++20 (Win32 / COM)", note: "Sistemas de bajo nivel, Credential Providers COM, renderers y gestión de memoria." },
+      { name: "Rust", note: "Daemons del sistema, criptografía, cargadores binarios, VFS y puentes FFI con C/C++." },
+      { name: "Kotlin & Jetpack Compose", note: "Apps Android nativas con BiometricPrompt, Keystore StrongBox/TEE y UI declarativa." },
       { name: "Vulkan 1.3 (volk / VMA)", note: "Dynamic Rendering, gestión de memoria GPU y caché persistente de pipelines." },
       { name: "DirectX 12 (DXIL / HLSL)", note: "Agility SDK, SM 6.6, Mesh Shaders, ExecuteIndirect y validación D3D12." },
       { name: "Ingeniería Inversa & CMake / vcpkg", note: "Análisis de binarios, shaders RDNA2 y compilación reproducible." },
@@ -177,8 +180,33 @@ export const projects: Project[] = [
     visual: "ovrd",
   },
   {
-    id: "rdna2-dx12-vulkan-translation",
+    id: "vexunlock-biometric-suite",
     index: "02",
+    kicker: "Software Comercial Multiplataforma",
+    title: "VexUnlock — Desbloqueo Biométrico Windows 11 + Android",
+    status: "RELEASE v1.0.0 · PRODUCTO PRIVADO",
+    summary:
+      "Software comercial multiplataforma en preparación para firma y lanzamiento (modelo de pago único, sin anuncios, sin suscripciones ni cuentas en la nube). Convierte Android en la llave biométrica de Windows 11 tanto en arranque en frío como en sesión bloqueada, además de control remoto y Wake-on-LAN. Implementa una arquitectura Zero-Knowledge Split Vault (AES-256-GCM, DPAPI SYSTEM, X25519 + HKDF-SHA256 y Android Keystore StrongBox/TEE) para que la contraseña de Windows nunca salga de la PC.",
+    points: [
+      "Arquitectura de 5 módulos bajo un protocolo v1.1 (18/18 vectores verificados): daemon LocalSystem en Rust, Credential Provider COM en C++20 para LogonUI.exe, app Android en Kotlin/Jetpack Compose, panel Tauri v2 + React/TS e instalador nativo atómico con rollback LIFO (sin NSIS ni PowerShell).",
+      "Paridad en arranque en frío (CPUS_LOGON), desbloqueo manual (CPUS_UNLOCK_WORKSTATION), soporte multi-PC, Wake-on-LAN y vinculación por QR o enlace vexunlock://pair/v1.",
+      "Release v1.0.0 validada en hardware real (Windows 11 + Android One UI) con 5 puertas automatizadas de compilación, pruebas y seguridad con 0 warnings; próxima etapa enfocada en firma Authenticode y publicación en Google Play.",
+    ],
+    tags: ["C++20", "Rust", "Kotlin", "Tauri", "TypeScript"],
+    availabilityNote: "Próximamente en Windows & Google Play · Pago único",
+    links: [
+      {
+        label: "Consultar disponibilidad ↓",
+        href: "#contacto",
+        external: false,
+      },
+    ],
+    visual: "vexunlock",
+    reverse: true,
+  },
+  {
+    id: "rdna2-dx12-vulkan-translation",
+    index: "03",
     kicker: "Sistemas & Gráficos (DX12 / Vulkan)",
     title: "Capa de Traducción D3D12.X / RDNA2 → DirectX 12 & Vulkan",
     status: "ACTIVO · v0.10-dx12",
@@ -201,11 +229,10 @@ export const projects: Project[] = [
       },
     ],
     visual: "dx12",
-    reverse: true,
   },
   {
     id: "yotei-vk-hybrid-runtime",
-    index: "03",
+    index: "04",
     kicker: "Runtime Híbrido Rust + C++20",
     title: "yotei-vk — Runtime Híbrido Rust & C++20 / Vulkan 1.3",
     status: "EN DESARROLLO · pre-v0.07",
@@ -224,32 +251,6 @@ export const projects: Project[] = [
       },
     ],
     visual: "hybrid",
-  },
-  {
-    id: "multi-agent-code-governance",
-    index: "04",
-    kicker: "IA & Gobernanza de Código",
-    title: "Gobernanza Multi-Agente para Proyectos Complejos",
-    status: "EN PRODUCCIÓN EN REPOS",
-    summary:
-      "Metodología aplicada en mis repositorios de C++20 y Rust para coordinar agentes de programación sobre bases de código grandes manteniendo trazabilidad, estabilidad y control técnico entre sesiones.",
-    points: [
-      "Reglas, límites y estado vivo documentados en AGENTS.md, ESTADO_PROYECTO.md y SIGUIENTE_PASO.md.",
-      "Historial acumulativo de causa raíz en BLOQUEOS_SUPERADOS.md para evitar regresiones repetidas.",
-      "Puerta obligatoria de verificación (compilación limpia, tests y revisión humana antes de cada commit o push).",
-    ],
-    tags: ["AGENTS.MD", "Workflows", "Automatización", "Testing"],
-    links: [
-      {
-        label: "Ver AGENTS.md en GitHub",
-        href: "https://github.com/LuiSxMendoza/Ghost-of-Yotei-Rust-C-20-Vulkan-1.3-VMA/blob/master/AGENTS.md",
-      },
-      {
-        label: "Ver Bloqueos Superados",
-        href: "https://github.com/LuiSxMendoza/GTA-VI-PORT-DX12/blob/main/BLOQUEOS_SUPERADOS.md",
-      },
-    ],
-    visual: "governance",
     reverse: true,
   },
 ];

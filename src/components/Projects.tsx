@@ -17,6 +17,13 @@ const ovrdStages = [
   { name: "GITHUB → GOOGLE CLOUD", detail: "push → deploy automático" },
 ];
 
+const vexUnlockStages = [
+  { name: "LOGONUI · CREDENTIAL PROVIDER", detail: "C++20 COM · CPUS_LOGON / UNLOCK" },
+  { name: "VEXUNLOCK DAEMON (SYSTEM)", detail: "Rust · Named Pipe · DPAPI · AES-256-GCM" },
+  { name: "PANEL & INSTALADOR NATIVO", detail: "Tauri v2 · React/TS · Rollback LIFO" },
+  { name: "ANDROID APP (STRONGBOX/TEE)", detail: "Kotlin · Compose · BiometricPrompt · X25519" },
+];
+
 const dx12Stages = [
   { name: "RDNA2 ISA (GFX10)", detail: "decoder / cfg" },
   { name: "IR SSA", detail: "optimizer / validation" },
@@ -43,14 +50,6 @@ const hybridLayers = [
     detail: "Loader ELF/SELF · VFS Solo Lectura · HLE/LLE · Lifter RDNA2 -> SPIR-V",
     accent: false,
   },
-];
-
-const governanceFlow = [
-  { step: "AGENTS.md", role: "reglas y alcance" },
-  { step: "SESION_ACTUAL.md", role: "estado vivo" },
-  { step: "BUILD & TESTS", role: "compilación limpia" },
-  { step: "REVISIÓN HUMANA", role: "puerta obligatoria", highlight: true },
-  { step: "BLOQUEOS_SUPERADOS.md", role: "causa raíz" },
 ];
 
 function OvrdVisual() {
@@ -102,11 +101,54 @@ function OvrdVisual() {
   );
 }
 
+function VexUnlockVisual() {
+  return (
+    <div aria-hidden="true" className={panelClass}>
+      <div className={panelHeadClass}>
+        <span className="text-muted">Fig. 02 / Zero-Knowledge Split Vault</span>
+        <span className="text-amber">Protocolo v1.1</span>
+      </div>
+      <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
+        <div className="border border-line bg-ink/60">
+          {vexUnlockStages.map((stage, index) => (
+            <div
+              key={stage.name}
+              className="flex flex-col gap-1 border-b border-line px-3.5 py-3 last:border-b-0 sm:flex-row sm:items-center sm:gap-3"
+            >
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[10px] tracking-[0.1em] text-amber">
+                  0{index + 1}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-bone/90">
+                  {stage.name}
+                </span>
+              </div>
+              <span className="pl-6 font-mono text-[10px] text-muted/85 sm:ml-auto sm:pl-0 sm:text-right">
+                {stage.detail}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 border border-line bg-ink/50 px-3.5 py-3">
+          <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted/85">
+            <span className="text-bone/90">Split Vault Zero-Knowledge</span>
+            <span className="mx-1.5 text-amber">·</span>
+            <span className="text-amber">18/18 vectores verificados</span>
+            <span className="mx-1.5 text-amber">·</span>
+            <span className="text-bone/90">0 warnings</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Dx12Visual() {
   return (
     <div aria-hidden="true" className={panelClass}>
       <div className={panelHeadClass}>
-        <span className="text-muted">Fig. 02 / Render Graph</span>
+        <span className="text-muted">Fig. 03 / Render Graph</span>
         <span className="text-amber">DX12 · VULKAN</span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
@@ -155,7 +197,7 @@ function HybridVisual() {
   return (
     <div aria-hidden="true" className={panelClass}>
       <div className={panelHeadClass}>
-        <span className="text-muted">Fig. 03 / Esquema Híbrido</span>
+        <span className="text-muted">Fig. 04 / Esquema Híbrido</span>
         <span className="text-amber">RUST + C++20</span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
@@ -190,54 +232,11 @@ function HybridVisual() {
   );
 }
 
-function GovernanceVisual() {
-  return (
-    <div aria-hidden="true" className={panelClass}>
-      <div className={panelHeadClass}>
-        <span className="text-muted">Fig. 04 / Flujo de Gobernanza</span>
-        <span className="text-amber">HUMAN GATE</span>
-      </div>
-      <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
-        <ol className="border border-line bg-ink/65">
-          {governanceFlow.map((item, index) => (
-            <li
-              key={item.step}
-              className={`flex flex-wrap items-center justify-between gap-2 border-b border-line px-3.5 py-2.5 font-mono text-[10px] tracking-[0.08em] last:border-b-0 ${
-                item.highlight ? "bg-amber/[0.07]" : ""
-              }`}
-            >
-              <span className="flex items-center gap-3">
-                <span className="text-muted/75">0{index + 1}</span>
-                <span className={item.highlight ? "text-amber" : "text-bone/90"}>{item.step}</span>
-              </span>
-              <span className={item.highlight ? "uppercase text-amber" : "uppercase text-muted/80"}>
-                {item.role}
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-muted/85">
-          <span className="text-bone/85">AGENTS.md</span>
-          <span className="mx-1.5 text-amber">→</span>
-          <span className="text-bone/85">SESION_ACTUAL.md</span>
-          <span className="mx-1.5 text-amber">→</span>
-          <span className="text-bone/85">BUILD &amp; TESTS</span>
-          <span className="mx-1.5 text-amber">→</span>
-          <span className="text-amber">REVISIÓN HUMANA</span>
-          <span className="mx-1.5 text-amber">→</span>
-          <span className="text-bone/85">BLOQUEOS_SUPERADOS.md</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function ProjectVisual({ variant }: { variant: Project["visual"] }) {
   if (variant === "ovrd") return <OvrdVisual />;
+  if (variant === "vexunlock") return <VexUnlockVisual />;
   if (variant === "dx12") return <Dx12Visual />;
-  if (variant === "hybrid") return <HybridVisual />;
-  return <GovernanceVisual />;
+  return <HybridVisual />;
 }
 
 function ProjectRow({ project }: { project: Project }) {
@@ -299,8 +298,18 @@ function ProjectRow({ project }: { project: Project }) {
           </ul>
 
           <div className="mt-7 flex flex-wrap items-center gap-2">
+            {project.availabilityNote ? (
+              <span className="inline-flex items-center border border-line bg-surface/35 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                {project.availabilityNote}
+              </span>
+            ) : null}
             {project.links.map((link) => (
-              <SmartLink key={link.href} href={link.href} label={link.label} />
+              <SmartLink
+                key={link.href}
+                href={link.href}
+                label={link.label}
+                external={link.external ?? true}
+              />
             ))}
           </div>
         </div>
@@ -328,11 +337,13 @@ export function Projects() {
             label="Proyectos"
             title={
               <>
-                Producción y repositorios.
-                <span className="block text-muted">Plataforma web viva y código verificable en GitHub.</span>
+                Productos privados y repositorios.
+                <span className="block text-muted">
+                  Producción, lanzamiento comercial y código verificable en GitHub.
+                </span>
               </>
             }
-            description="Aquí conviven mi plataforma web en producción para comunidad de modding 3D y mis repositorios técnicos públicos en GitHub: ingeniería inversa, compiladores de shaders, traducción de APIs gráficas (sin activos de terceros) y gobernanza multi-agente."
+            description="Aquí conviven dos implementaciones privadas en producción y lanzamiento comercial (web Full Stack y software nativo multiplataforma) junto con dos repositorios públicos verificables en GitHub de ingeniería gráfica de bajo nivel: compiladores de shaders y traducción de APIs (sin activos de terceros)."
           />
         </Reveal>
 

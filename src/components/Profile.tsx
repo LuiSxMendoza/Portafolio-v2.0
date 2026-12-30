@@ -21,6 +21,8 @@ const businessSteps = [
 
 const webStack = ["JavaScript", "React", "PHP", "MySQL", "SASS", "Tailwind"];
 
+const AGENTS_MD_URL = "https://github.com/LuiSxMendoza/GTA-VI-PORT-DX12/blob/main/AGENTS.md";
+
 const agentSteps = ["AGENTS.md", "Alcance acotado", "Build & Tests", "Revisión humana", "Integración"];
 
 export function Profile() {
@@ -126,13 +128,14 @@ export function Profile() {
               <span aria-hidden="true" className={accentLine} />
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className={eyebrowClass}>C / Sistemas &amp; Gráficos</span>
+                  <span className={eyebrowClass}>C / Sistemas, Nativo &amp; Gráficos</span>
                   <span className={sideLabelClass}>Bajo nivel</span>
                 </div>
-                <h3 className={titleClass}>Portabilidad y APIs gráficas.</h3>
+                <h3 className={titleClass}>Software nativo y APIs gráficas.</h3>
                 <p className={bodyClass}>
-                  Investigación en ingeniería inversa y portabilidad de consola a PC con C++20,
-                  Rust, Vulkan 1.3, DirectX 12 y tooling de diagnóstico en Python.
+                  Desarrollo de software nativo multiplataforma (Windows/Android con C++20, Rust,
+                  Kotlin y Tauri) junto con investigación gráfica en Vulkan 1.3, DirectX 12 e
+                  ingeniería inversa.
                 </p>
               </div>
 
@@ -154,7 +157,7 @@ export function Profile() {
                   <span>Present</span>
                 </div>
                 <p className="mono-label mt-5 border-t border-line pt-3 text-muted/80">
-                  Investigación — C++20 · Rust · Vulkan / DX12
+                  Sistemas — C++20 · Rust · Kotlin · Tauri · Vulkan / DX12
                 </p>
               </div>
             </article>
@@ -171,28 +174,64 @@ export function Profile() {
                 <h3 className={titleClass}>Agentes con reglas y verificación.</h3>
                 <p className={bodyClass}>
                   Dirección de agentes de programación sobre proyectos complejos mediante reglas
-                  explícitas (<code className="font-mono text-xs text-bone/90">AGENTS.md</code>),
-                  alcance acotado, compilación/tests verificables y revisión humana en cada
+                  explícitas (
+                  <a
+                    href={AGENTS_MD_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-bone/90 underline decoration-bone/35 underline-offset-4 transition-colors hover:text-amber hover:decoration-amber focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+                  >
+                    AGENTS.md
+                  </a>
+                  ), alcance acotado, compilación/tests verificables y revisión humana en cada
                   integración.
                 </p>
               </div>
 
               <div className="mt-8">
                 <ol className="border border-line">
-                  {agentSteps.map((step, index) => (
-                    <li
-                      key={step}
-                      className="flex items-center gap-3 border-b border-line px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] last:border-b-0"
-                    >
-                      <span className="text-muted/75">0{index + 1}</span>
-                      <span className={`flex-1 ${index === 3 ? "text-amber" : "text-bone/85"}`}>
-                        {step}
-                      </span>
-                      <span className={index === 3 ? "text-amber" : "text-muted/65"}>
-                        {index === 3 ? "GATE" : "→"}
-                      </span>
-                    </li>
-                  ))}
+                  {agentSteps.map((step, index) =>
+                    index === 0 ? (
+                      <li key={step} className="border-b border-line last:border-b-0">
+                        <a
+                          href={AGENTS_MD_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Ver AGENTS.md en GitHub"
+                          className="group/link flex w-full cursor-pointer items-center gap-3 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors hover:bg-amber/[0.08] focus-visible:bg-amber/[0.08] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-amber"
+                        >
+                          <span className="text-muted/75 transition-colors group-hover/link:text-amber/85">
+                            01
+                          </span>
+                          <span className="flex-1 text-bone transition-colors group-hover/link:text-amber">
+                            {step}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-muted/80 transition-colors group-hover/link:text-amber">
+                            <span>VER</span>
+                            <span
+                              aria-hidden="true"
+                              className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                            >
+                              ↗
+                            </span>
+                          </span>
+                        </a>
+                      </li>
+                    ) : (
+                      <li
+                        key={step}
+                        className="flex items-center gap-3 border-b border-line px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] last:border-b-0"
+                      >
+                        <span className="text-muted/75">0{index + 1}</span>
+                        <span className={`flex-1 ${index === 3 ? "text-amber" : "text-bone/85"}`}>
+                          {step}
+                        </span>
+                        <span className={index === 3 ? "text-amber" : "text-muted/65"}>
+                          {index === 3 ? "GATE" : "→"}
+                        </span>
+                      </li>
+                    ),
+                  )}
                 </ol>
                 <p className="mono-label mt-5 border-t border-line pt-3 text-muted/80">
                   Método — Human in the loop

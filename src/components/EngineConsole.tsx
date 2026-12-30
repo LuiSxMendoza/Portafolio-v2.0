@@ -275,7 +275,7 @@ export function EngineConsole() {
           </p>
           <p className="flex gap-3">
             <span className="w-16 shrink-0 text-muted">systems</span>
-            <span className="min-w-0">c++20 · rust · python · vulkan · dx12</span>
+            <span className="min-w-0">c++20 · rust · kotlin · tauri · vulkan · dx12</span>
           </p>
           <p className="flex gap-3">
             <span className="w-16 shrink-0 text-muted">agents</span>

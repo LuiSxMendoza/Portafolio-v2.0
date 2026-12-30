@@ -107,7 +107,7 @@ export function Hero() {
               </div>
               <div>
                 <dt className="mono-label text-muted/80">Systems</dt>
-                <dd className="mt-2 text-[13px] text-bone/90">C++20 · Rust · Vulkan / DX12</dd>
+                <dd className="mt-2 text-[13px] text-bone/90">C++20 · Rust · Kotlin · Vulkan / DX12</dd>
               </div>
             </dl>
           </div>
