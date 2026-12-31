@@ -24,6 +24,7 @@ npm run preview # servir el build de producción
 ## Estructura
 
 ```text
+DESIGN.md                  identidad visual, tokens semánticos y reglas de accesibilidad
 index.html                 metadatos SEO, Open Graph, Google Fonts y favicon
 LICENSE                    aviso legal y derechos reservados
 public/favicon.svg         marca JLM

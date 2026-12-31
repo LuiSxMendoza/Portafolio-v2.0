@@ -29,7 +29,10 @@ export function SmartLink({ href, label, external = true, className = "" }: Smar
       <span>{label}</span>
       <span aria-hidden="true">]</span>
       {external ? (
-        <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+        <span
+          aria-hidden="true"
+          className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+        >
           ↗
         </span>
       ) : null}

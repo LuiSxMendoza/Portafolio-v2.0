@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigation, site } from "../data/site";
 import { SmartLink } from "./SmartLink";
 
@@ -10,13 +10,41 @@ const utcFormatter = new Intl.DateTimeFormat("es-ES", {
   timeZone: "UTC",
 });
 
-function UtcClock() {
+function UtcClock({ active }: { active: boolean }) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    const interval = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
+    if (!active) return;
+
+    let interval: number | null = null;
+
+    const sync = () => setNow(new Date());
+
+    const start = () => {
+      if (interval !== null || document.hidden) return;
+      sync();
+      interval = window.setInterval(sync, 1000);
+    };
+
+    const stop = () => {
+      if (interval === null) return;
+      window.clearInterval(interval);
+      interval = null;
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    start();
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [active]);
 
   const time = utcFormatter.format(now);
 
@@ -29,9 +57,29 @@ function UtcClock() {
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [clockActive, setClockActive] = useState(false);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer || typeof IntersectionObserver === "undefined") {
+      setClockActive(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setClockActive(entries[0]?.isIntersecting ?? false);
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <footer className="border-t border-line">
+    <footer ref={footerRef} className="border-t border-line">
       <div className="shell py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -42,14 +90,14 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-pretty text-sm leading-relaxed text-muted">
               Desarrollo web, sistemas y automatización desde un mismo criterio de ingeniería.
             </p>
-            <p className="mt-6 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted/60">
+            <p className="mt-6 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted/85">
               <span className="status-dot motion-reduce:after:hidden" aria-hidden="true" />
               {site.availability}
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="mono-label text-muted/40">Índice</p>
+            <p className="mono-label text-muted/80">Índice</p>
             <ul className="mt-4 space-y-2.5">
               {navigation.map((item) => (
                 <li key={item.id}>
@@ -57,7 +105,7 @@ export function Footer() {
                     href={`#${item.id}`}
                     className="group inline-flex items-baseline gap-2 text-sm text-muted transition-colors hover:text-bone"
                   >
-                    <span className="font-mono text-[9px] text-amber/60">{item.index}</span>
+                    <span className="font-mono text-[9px] text-amber/80">{item.index}</span>
                     {item.label}
                     <span
                       aria-hidden="true"
@@ -72,7 +120,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <p className="mono-label text-muted/40">Contacto</p>
+            <p className="mono-label text-muted/80">Contacto</p>
             <a
               href={`mailto:${site.email}`}
               className="mt-4 block break-all font-mono text-sm text-bone transition-colors hover:text-amber"
@@ -88,12 +136,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="mono-label text-muted/35">
+          <p className="mono-label text-muted/80">
             © {year} Juan Luis Martínez Mendoza
           </p>
-          <p className="mono-label text-muted/25">React · Vite · Tailwind</p>
-          <div className="flex items-center gap-6 font-mono text-[9px] uppercase tracking-[0.14em] text-muted/50">
-            <UtcClock />
+          <p className="mono-label text-muted/75">React · Vite · Tailwind</p>
+          <div className="flex items-center gap-6 font-mono text-[9px] uppercase tracking-[0.14em] text-muted/80">
+            <UtcClock active={clockActive} />
             <a href="#inicio" className="transition-colors hover:text-amber">
               Volver arriba ↑
             </a>

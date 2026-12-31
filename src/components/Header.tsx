@@ -1,17 +1,59 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigation } from "../data/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const mobileNavRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    if (!open) return;
+
+    const panel = mobileNavRef.current;
+    if (!panel) return;
+
+    const getFocusables = () => {
+      const inside = Array.from(
+        panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])"),
+      );
+      return toggleRef.current ? [toggleRef.current, ...inside] : inside;
     };
+
+    const firstInside = panel.querySelector<HTMLElement>("a[href], button:not([disabled])");
+    (firstInside ?? panel).focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusables();
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const current = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (!current || current === first || !focusables.includes(current)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!current || current === last || !focusables.includes(current)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 768px)");
@@ -23,36 +65,35 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    let frame = 0;
+    const sectionIds = ["inicio", ...navigation.map((item) => item.id)];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
 
-    const update = () => {
-      frame = 0;
-      const probe = window.scrollY + window.innerHeight * 0.34;
-      let current = "";
+    if (elements.length === 0 || typeof IntersectionObserver === "undefined") return;
 
-      for (const item of navigation) {
-        const element = document.getElementById(item.id);
-        if (!element) continue;
-        const top = element.getBoundingClientRect().top + window.scrollY;
-        if (top <= probe) current = item.id;
-      }
+    const intersecting = new Set<string>();
 
-      setActive(current);
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) intersecting.add(entry.target.id);
+          else intersecting.delete(entry.target.id);
+        }
 
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
+        let next = "";
+        for (const item of navigation) {
+          if (intersecting.has(item.id)) next = item.id;
+        }
+        if (next || intersecting.has("inicio")) {
+          setActive(next);
+        }
+      },
+      { rootMargin: "-34% 0px -65% 0px", threshold: 0 },
+    );
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    for (const element of elements) observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -79,7 +120,7 @@ export function Header() {
               {item.label}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-px origin-left bg-amber transition-transform duration-300 ${
+                className={`absolute inset-x-0 bottom-0 h-px origin-left bg-amber transition-transform duration-300 motion-reduce:transition-none ${
                   active === item.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                 }`}
               />
@@ -102,26 +143,33 @@ export function Header() {
           </a>
 
           <button
+            ref={toggleRef}
             type="button"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              setOpen((value) => {
+                const next = !value;
+                if (!next) queueMicrotask(() => toggleRef.current?.focus());
+                return next;
+              });
+            }}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex h-9 w-9 items-center justify-center border border-line text-bone transition-colors hover:border-amber hover:text-amber md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line text-bone transition-colors hover:border-amber hover:text-amber md:hidden"
           >
             <span aria-hidden="true" className="relative block h-3 w-4">
               <span
-                className={`absolute left-0 top-0 h-px w-4 bg-current transition-transform duration-200 ${
+                className={`absolute left-0 top-0 h-px w-4 bg-current transition-transform duration-200 motion-reduce:transition-none ${
                   open ? "translate-y-[5px] rotate-45" : ""
                 }`}
               />
               <span
-                className={`absolute left-0 top-[5px] h-px w-4 bg-current transition-opacity duration-200 ${
+                className={`absolute left-0 top-[5px] h-px w-4 bg-current transition-opacity duration-200 motion-reduce:transition-none ${
                   open ? "opacity-0" : ""
                 }`}
               />
               <span
-                className={`absolute left-0 top-[10px] h-px w-4 bg-current transition-transform duration-200 ${
+                className={`absolute left-0 top-[10px] h-px w-4 bg-current transition-transform duration-200 motion-reduce:transition-none ${
                   open ? "-translate-y-[5px] -rotate-45" : ""
                 }`}
               />
@@ -131,7 +179,12 @@ export function Header() {
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-ink/95 backdrop-blur-xl md:hidden">
+        <div
+          ref={mobileNavRef}
+          id="mobile-nav"
+          tabIndex={-1}
+          className="border-t border-line bg-ink/95 backdrop-blur-xl focus:outline-none md:hidden"
+        >
           <nav
             aria-label="Navegación móvil"
             className="shell max-h-[calc(100svh-4rem)] overflow-y-auto py-6"

@@ -48,7 +48,7 @@ export function Stack() {
               <span>
                 <span className="text-bone">04</span> capas
               </span>
-              <span className="text-muted/70">Selecciona una capa para ver detalle</span>
+              <span className="text-muted/80">Selecciona una capa para ver detalle</span>
             </div>
           </Reveal>
 
@@ -58,14 +58,14 @@ export function Stack() {
                 type="button"
                 onClick={() => setActive("all")}
                 aria-pressed={active === "all"}
-                className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
+                className={`inline-flex min-h-11 items-center gap-2 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors md:min-h-0 ${
                   active === "all"
                     ? "border-amber bg-amber text-ink"
                     : "border-line text-muted hover:border-bone/30 hover:text-bone"
                 }`}
               >
                 Todas
-                <span className={active === "all" ? "text-ink/75" : "text-muted/75"}>{totalItems}</span>
+                <span className={active === "all" ? "text-ink/75" : "text-muted/80"}>{totalItems}</span>
               </button>
 
               {stackLayers.map((layer) => (
@@ -74,7 +74,7 @@ export function Stack() {
                   type="button"
                   onClick={() => setActive(layer.id)}
                   aria-pressed={active === layer.id}
-                  className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
+                  className={`inline-flex min-h-11 items-center gap-2 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors md:min-h-0 ${
                     active === layer.id
                       ? "border-amber bg-amber text-ink"
                       : "border-line text-muted hover:border-bone/30 hover:text-bone"
@@ -124,9 +124,9 @@ export function Stack() {
                 <div className="border border-line">
                   <div className="flex items-start justify-between gap-6 border-b border-line bg-surface/40 p-5">
                     <div>
-                      <p className="mono-label text-amber">
+                      <h3 className="mono-label text-amber">
                         {activeLayer.index} / {activeLayer.name}
-                      </p>
+                      </h3>
                       <p className="mt-3 text-sm text-muted">{activeLayer.tagline}</p>
                     </div>
                     <span className="mono-label shrink-0 text-muted/80">

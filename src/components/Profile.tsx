@@ -179,7 +179,7 @@ export function Profile() {
                     href={AGENTS_MD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs text-bone/90 underline decoration-bone/35 underline-offset-4 transition-colors hover:text-amber hover:decoration-amber focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+                    className="font-mono text-xs text-bone/90 underline decoration-bone/35 underline-offset-4 transition-colors hover:text-amber hover:decoration-amber"
                   >
                     AGENTS.md
                   </a>
@@ -198,7 +198,7 @@ export function Profile() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Ver AGENTS.md en GitHub"
-                          className="group/link flex w-full cursor-pointer items-center gap-3 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors hover:bg-amber/[0.08] focus-visible:bg-amber/[0.08] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-amber"
+                          className="group/link flex w-full cursor-pointer items-center gap-3 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors hover:bg-amber/[0.08] focus-visible:bg-amber/[0.08]"
                         >
                           <span className="text-muted/75 transition-colors group-hover/link:text-amber/85">
                             01
@@ -210,7 +210,7 @@ export function Profile() {
                             <span>VER</span>
                             <span
                               aria-hidden="true"
-                              className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                              className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none"
                             >
                               ↗
                             </span>
@@ -226,7 +226,10 @@ export function Profile() {
                         <span className={`flex-1 ${index === 3 ? "text-amber" : "text-bone/85"}`}>
                           {step}
                         </span>
-                        <span className={index === 3 ? "text-amber" : "text-muted/65"}>
+                        <span
+                          aria-hidden={index === 3 ? undefined : true}
+                          className={index === 3 ? "text-amber" : "text-muted/75"}
+                        >
                           {index === 3 ? "GATE" : "→"}
                         </span>
                       </li>
@@ -274,10 +277,12 @@ export function Profile() {
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-bone/90 transition-colors hover:border-amber hover:text-amber"
+                            className="group -my-2 inline-flex min-h-11 items-center py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-bone/90 transition-colors hover:text-amber"
                           >
-                            Certificado
-                            <span aria-hidden="true">↗</span>
+                            <span className="inline-flex items-center gap-1 border border-line px-2.5 py-1 transition-colors group-hover:border-amber">
+                              Certificado
+                              <span aria-hidden="true">↗</span>
+                            </span>
                           </a>
                         ) : item.credential ? (
                           <span className="font-mono text-[10px] tracking-[0.04em] text-muted/85">

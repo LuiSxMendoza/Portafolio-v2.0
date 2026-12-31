@@ -1,7 +1,30 @@
 import { useEffect, useRef } from "react";
 
-const BONE = "243, 244, 246";
-const AMBER = "245, 158, 11";
+function readCssRgb(styles: CSSStyleDeclaration, token: string, fallback: string) {
+  const raw = styles.getPropertyValue(token).trim();
+  if (!raw) return fallback;
+
+  const hex = raw.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hex) {
+    const digits = hex[1];
+    const full =
+      digits.length === 3
+        ? digits
+            .split("")
+            .map((char) => char + char)
+            .join("")
+        : digits;
+    const red = parseInt(full.slice(0, 2), 16);
+    const green = parseInt(full.slice(2, 4), 16);
+    const blue = parseInt(full.slice(4, 6), 16);
+    return `${red}, ${green}, ${blue}`;
+  }
+
+  const rgb = raw.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i);
+  if (rgb) return `${rgb[1]}, ${rgb[2]}, ${rgb[3]}`;
+
+  return fallback;
+}
 
 export function EngineConsole() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -14,13 +37,21 @@ export function EngineConsole() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
+    const rootStyles = getComputedStyle(document.documentElement);
+    const boneRgb = readCssRgb(rootStyles, "--color-bone", "243, 244, 246");
+    const amberRgb = readCssRgb(rootStyles, "--color-amber", "245, 158, 11");
+
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = reducedQuery.matches;
     let width = 0;
     let height = 0;
+    let currentDpr = 0;
+    let cachedRect: DOMRect | null = null;
+    let rectDirty = true;
     let frame = 0;
     let visible = true;
     let lastReadout = 0;
+    let lastReadoutText = "";
     let lastTime = 0;
 
     const pointer = { x: 0.62, y: 0.56, targetX: 0.62, targetY: 0.56, inside: false };
@@ -28,7 +59,10 @@ export function EngineConsole() {
     const updateReadout = () => {
       if (!readoutRef.current || !width || !height) return;
       const pad = (value: number) => String(Math.max(0, Math.round(value))).padStart(3, "0");
-      readoutRef.current.textContent = `X ${pad(pointer.x * width)} / Y ${pad(pointer.y * height)}`;
+      const nextText = `X ${pad(pointer.x * width)} / Y ${pad(pointer.y * height)}`;
+      if (nextText === lastReadoutText) return;
+      lastReadoutText = nextText;
+      readoutRef.current.textContent = nextText;
     };
 
     const draw = (time: number) => {
@@ -41,9 +75,9 @@ export function EngineConsole() {
       const max = Math.max(width, height);
 
       const glow = context.createRadialGradient(px, py, 0, px, py, max * 0.62);
-      glow.addColorStop(0, `rgba(${AMBER}, 0.14)`);
-      glow.addColorStop(0.38, `rgba(${AMBER}, 0.045)`);
-      glow.addColorStop(1, `rgba(${AMBER}, 0)`);
+      glow.addColorStop(0, `rgba(${amberRgb}, 0.14)`);
+      glow.addColorStop(0.38, `rgba(${amberRgb}, 0.045)`);
+      glow.addColorStop(1, `rgba(${amberRgb}, 0)`);
       context.fillStyle = glow;
       context.fillRect(0, 0, width, height);
 
@@ -56,7 +90,7 @@ export function EngineConsole() {
       for (let index = 0; index <= columns; index += 1) {
         const x = (index / columns) * width;
         const center = Math.abs(index - columns / 2) < 0.5;
-        context.strokeStyle = `rgba(${BONE}, ${center ? 0.16 : 0.055})`;
+        context.strokeStyle = `rgba(${boneRgb}, ${center ? 0.16 : 0.055})`;
         context.beginPath();
         context.moveTo(x, height);
         context.lineTo(vanishingX + (x - width / 2) * 0.1, horizon);
@@ -71,7 +105,7 @@ export function EngineConsole() {
         const phase = time * 0.00038 + index * 0.62;
 
         context.strokeStyle =
-          index === rows ? `rgba(${AMBER}, 0.2)` : `rgba(${BONE}, ${0.05 + progress * 0.035})`;
+          index === rows ? `rgba(${amberRgb}, 0.2)` : `rgba(${boneRgb}, ${0.05 + progress * 0.035})`;
         context.beginPath();
 
         const steps = 32;
@@ -87,7 +121,7 @@ export function EngineConsole() {
       }
 
       if (pointer.inside) {
-        context.strokeStyle = `rgba(${AMBER}, 0.28)`;
+        context.strokeStyle = `rgba(${amberRgb}, 0.28)`;
         context.setLineDash([2, 6]);
         context.beginPath();
         context.moveTo(px, 0);
@@ -99,22 +133,30 @@ export function EngineConsole() {
       }
 
       const pulse = reduced ? 0 : Math.sin(time * 0.0014) * 1.5;
-      context.strokeStyle = `rgba(${AMBER}, ${pointer.inside ? 0.5 : 0.2})`;
+      context.strokeStyle = `rgba(${amberRgb}, ${pointer.inside ? 0.5 : 0.2})`;
       context.beginPath();
       context.arc(px, py, 10 + pulse, 0, Math.PI * 2);
       context.stroke();
 
-      context.fillStyle = `rgba(${AMBER}, ${pointer.inside ? 0.95 : 0.4})`;
+      context.fillStyle = `rgba(${amberRgb}, ${pointer.inside ? 0.95 : 0.4})`;
       context.beginPath();
       context.arc(px, py, 2.2, 0, Math.PI * 2);
       context.fill();
     };
 
+    const refreshRect = () => {
+      cachedRect = canvas.getBoundingClientRect();
+      rectDirty = false;
+      return cachedRect;
+    };
+
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
+      const rect = refreshRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width === width && rect.height === height && dpr === currentDpr) return;
       width = rect.width;
       height = rect.height;
+      currentDpr = dpr;
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -152,8 +194,12 @@ export function EngineConsole() {
       frame = 0;
     };
 
+    const onPointerEnter = () => {
+      refreshRect();
+    };
+
     const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
+      const rect = rectDirty || !cachedRect ? refreshRect() : cachedRect;
       if (!rect.width || !rect.height) return;
       pointer.targetX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
       pointer.targetY = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
@@ -170,6 +216,10 @@ export function EngineConsole() {
     const onPointerLeave = () => {
       pointer.inside = false;
       if (reduced) draw(0);
+    };
+
+    const onScroll = () => {
+      rectDirty = true;
     };
 
     const onVisibilityChange = () => {
@@ -190,7 +240,6 @@ export function EngineConsole() {
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
-      if (reduced) draw(0);
     });
     resizeObserver.observe(canvas);
 
@@ -204,27 +253,30 @@ export function EngineConsole() {
     );
     intersectionObserver.observe(canvas);
 
+    canvas.addEventListener("pointerenter", onPointerEnter);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
     reducedQuery.addEventListener("change", onReducedChange);
 
-    resize();
     start();
 
     return () => {
       stop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      canvas.removeEventListener("pointerenter", onPointerEnter);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reducedQuery.removeEventListener("change", onReducedChange);
     };
   }, []);
 
   return (
-    <div className="relative flex h-full min-h-[440px] flex-col border border-line bg-[#0c0e11]">
+    <div className="relative flex h-full min-h-[440px] flex-col border border-line bg-console">
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
         <span className="mono-label flex items-center gap-2 text-muted">
           <span className="status-dot motion-reduce:after:hidden" aria-hidden="true" />

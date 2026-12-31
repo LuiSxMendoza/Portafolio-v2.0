@@ -69,12 +69,12 @@ export function Hero() {
             >
               <a
                 href="#proyectos"
-                className="group inline-flex items-center gap-3 bg-amber px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-[#fbbf24]"
+                className="group inline-flex items-center gap-3 bg-amber px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-amber-hover"
               >
                 Ver proyectos
                 <span
                   aria-hidden="true"
-                  className="font-mono text-xs transition-transform group-hover:translate-y-0.5"
+                  className="font-mono text-xs transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none"
                 >
                   ↓
                 </span>
@@ -86,7 +86,7 @@ export function Hero() {
                 Hablemos
                 <span
                   aria-hidden="true"
-                  className="font-mono text-xs transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="font-mono text-xs transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
                 >
                   ↗
                 </span>

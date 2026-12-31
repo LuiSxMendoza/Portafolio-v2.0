@@ -5,12 +5,15 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-ink: #0a0b0d;
+  --color-console: #0c0e11;
   --color-surface: #121418;
   --color-raised: #171a1f;
   --color-bone: #f3f4f6;
   --color-muted: #9ca3af;
   --color-line: #23262c;
+  --color-line-input: #5e6573;
   --color-amber: #f59e0b;
+  --color-amber-hover: #fbbf24;
   --color-danger: #f87171;
 }
 
@@ -23,7 +26,7 @@
   }
 
   body {
-    min-height: 100vh;
+    min-height: 100svh;
     background-color: var(--color-ink);
     color: var(--color-bone);
     font-family: var(--font-sans);
@@ -34,8 +37,8 @@
   }
 
   ::selection {
-    background: rgba(245, 158, 11, 0.28);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--color-amber) 28%, transparent);
+    color: var(--color-bone);
   }
 
   :focus-visible {
@@ -85,23 +88,23 @@
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px #30353d;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-line) 88%, var(--color-muted));
   }
 
   .blueprint {
     background-image:
-      linear-gradient(to right, rgba(243, 244, 246, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(243, 244, 246, 0.035) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in srgb, var(--color-bone) 3.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-bone) 3.5%, transparent) 1px, transparent 1px);
     background-size: 28px 28px;
   }
 
   .hero-grid {
     background-image:
-      linear-gradient(to right, rgba(243, 244, 246, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(243, 244, 246, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in srgb, var(--color-bone) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-bone) 4%, transparent) 1px, transparent 1px);
     background-size: 72px 72px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 0%, transparent 88%);
+    mask-image: linear-gradient(to bottom, var(--color-ink) 0%, transparent 88%);
   }
 
   .grain {
@@ -252,21 +255,25 @@
 }
 
 @media (min-width: 1024px) {
+  html {
+    scrollbar-color: var(--color-line) var(--color-ink);
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0b0d;
+    background: var(--color-ink);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #23262c;
-    border: 2px solid #0a0b0d;
+    background: var(--color-line);
+    border: 2px solid var(--color-ink);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #363b44;
+    background: color-mix(in srgb, var(--color-line) 84%, var(--color-muted));
   }
 }
